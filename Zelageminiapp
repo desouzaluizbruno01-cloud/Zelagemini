@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZelaGemini | Núcleo de Comando</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --neon: #00ff88;
+            --cyber: #00ccff;
+            --ouro: #ffcc00;
+            --fundo: #020202;
+            --vidro: rgba(255, 255, 255, 0.04);
+            --borda: rgba(0, 255, 136, 0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+        body {
+            background-color: var(--fundo);
+            color: white;
+            padding: 15px;
+            background-image: radial-gradient(circle at top, #0d0d0d 0%, #020202 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- CABEÇALHO SUPREMO: ZELAGEMINI --- */
+        .header-fusion {
+            text-align: center;
+            border: 2px solid var(--neon);
+            border-radius: 30px;
+            padding: 25px;
+            background: var(--vidro);
+            margin-bottom: 20px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 0 40px rgba(0, 255, 136, 0.15);
+        }
+
+        .logo-fusion {
+            width: 85px; height: 85px;
+            margin: 0 auto 15px;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            background: linear-gradient(135deg, var(--neon), var(--cyber));
+            display: flex; align-items: center; justify-content: center;
+            color: black; font-weight: 900; font-size: 2.5rem;
+            box-shadow: 0 0 40px var(--neon);
+            animation: pulse-aura 4s infinite alternate;
+        }
+
+        @keyframes pulse-aura { 0% { transform: scale(1) rotate(0deg); } 100% { transform: scale(1.05) rotate(5deg); } }
+
+        .header-fusion h1 { font-size: 1.4rem; letter-spacing: 4px; color: white; margin-bottom: 5px; }
+        .header-fusion p { font-size: 0.75rem; color: var(--neon); letter-spacing: 2px; font-weight: bold; }
+
+        /* --- MOTOR DE PERFORMANCE (BARRA DE XP) --- */
+        .xp-engine {
+            background: var(--vidro);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid var(--borda);
+        }
+        .xp-labels { display: flex; justify-content: space-between; font-size: 0.65rem; color: #888; margin-bottom: 8px; }
+        .xp-bar-bg { width: 100%; height: 8px; background: #111; border-radius: 4px; overflow: hidden; }
+        .xp-bar-fill { width: 85%; height: 100%; background: linear-gradient(90deg, var(--neon), var(--cyber)); box-shadow: 0 0 10px var(--neon); }
+
+        /* --- HUB CENTRAL DE IA: GEMINI CORE --- */
+        .hub-central {
+            background: var(--vidro);
+            border: 1px solid var(--borda);
+            border-radius: 40px;
+            padding: 40px 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .viz-container {
+            display: flex; justify-content: center; align-items: center;
+            height: 60px; gap: 4px; margin-bottom: 30px;
+        }
+        .viz-bar { width: 3px; height: 10px; background: var(--cyber); border-radius: 2px; transition: 0.1s; }
+
+        .btn-main {
+            width: 110px; height: 110px; border-radius: 50%;
+            background: radial-gradient(circle, #fff 0%, var(--neon) 10%, #000 100%);
+            border: none; color: white; font-size: 3rem;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.4);
+            cursor: pointer; position: relative;
+        }
+
+        /* --- MATRIZ TÁTICA (GRID 3x2) --- */
+        .grid-tactical {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card-tatico {
+            background: var(--vidro);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 20px 10px;
+            border-radius: 20px;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .card-tatico i { font-size: 1.5rem; color: var(--neon); margin-bottom: 10px; }
+        .card-tatico h3 { font-size: 0.9rem; margin-bottom: 3px; }
+        .card-tatico span { font-size: 0.6rem; color: #777; text-transform: uppercase; }
+
+        /* --- TERMINAL DE DADOS PREDITIVOS --- */
+        .terminal-box {
+            background: #000;
+            border: 1px solid var(--borda);
+            border-radius: 20px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        .terminal-box::after {
+            content: ""; position: absolute; top:0; left:0; width:100%; height:100%;
+            background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(0,255,136,0.03) 1px, rgba(0,255,136,0.03) 2px);
+            pointer-events: none;
+        }
+        .terminal-line { font-size: 0.8rem; margin-bottom: 5px; color: #aaa; display: flex; justify-content: space-between; }
+        .terminal-line b { color: var(--neon); }
+
+    </style>
+</head>
+<body>
+
+    <header class="header-fusion">
+        <div class="logo-fusion">ZG</div>
+        <h1>ZELAGEMINI</h1>
+        <p>CRIADOR: BRUNO DE SOUZA LUIZ</p>
+    </header>
+
+    <div class="xp-engine">
+        <div class="xp-labels">
+            <span>NÍVEL 85 - DIRETOR PRINCIPAL</span>
+            <span>PROX. NÍVEL: 92%</span>
+        </div>
+        <div class="xp-bar-bg"><div class="xp-bar-fill"></div></div>
+    </div>
+
+    <section class="hub-central">
+        <div class="viz-container" id="visualizer">
+            </div>
+        <button class="btn-main" onclick="triggerIA()">
+            <i class="fas fa-microchip"></i>
+        </button>
+        <div id="ia-status" style="margin-top: 20px; font-weight: bold; color: var(--neon); letter-spacing: 2px;">SISTEMA SINCRONIZADO</div>
+        <p id="ia-msg" style="font-size: 0.75rem; color: #666; margin-top: 10px; font-style: italic;">"ZelaGemini pronto para expansão de capital."</p>
+    </section>
+
+    <div class="grid-tactical">
+        <div class="card-tatico" onclick="motorSom()">
+            <i class="fas fa-headphones-alt"></i>
+            <h3>40Hz Gamma</h3>
+            <span>Frequência Foco</span>
+        </div>
+        <div class="card-tatico" onclick="alert('Cofre: R$ 4.750,00 - Blindado')">
+            <i class="fas fa-vault"></i>
+            <h3>R$ 4.750,00</h3>
+            <span>Cofre Ativo</span>
+        </div>
+        <div class="card-tatico">
+            <i class="fas fa-dna"></i>
+            <h3 id="bio-val">Otimizado</h3>
+            <span>Bio-Ritmo</span>
+        </div>
+        <div class="card-tatico">
+            <i class="fas fa-satellite-dish"></i>
+            <h3>Ativo</h3>
+            <span>Link Samuel Moura</span>
+        </div>
+    </div>
+
+    <footer class="terminal-box">
+        <div class="terminal-line"><span>> ANALISTA PREDITIVO:</span> <b>ATIVO</b></div>
+        <div class="terminal-line"><span>> PROBABILIDADE META:</span> <b>98.4%</b></div>
+        <div class="terminal-line"><span>> SINCRONIA CRIADOR:</span> <b>100%</b></div>
+        <div class="terminal-line"><span>> STATUS DO NÚCLEO:</span> <b id="clock">00:00:00</b></div>
+    </footer>
+
+    <script>
+        // --- Motor de Visualização IA ---
+        const viz = document.getElementById('visualizer');
+        for(let i=0; i<20; i++) {
+            let b = document.createElement('div');
+            b.className = 'viz-bar';
+            viz.appendChild(b);
+        }
+
+        // --- Motor de Comando ZelaGemini ---
+        let running = false;
+        function triggerIA() {
+            if(running) return;
+            running = true;
+            const status = document.getElementById('ia-status');
+            const msg = document.getElementById('ia-msg');
+            const bars = document.querySelectorAll('.viz-bar');
+            
+            status.innerText = "IA PROCESSANDO VISÃO...";
+            status.style.color = "#fff";
+            
+            let anim = setInterval(() => {
+                bars.forEach(b => b.style.height = Math.random() * 55 + 'px');
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(anim);
+                bars.forEach(b => b.style.height = '10px');
+                status.innerText = "DIRETRIZ INTEGRADA";
+                status.style.color = "var(--neon)";
+                msg.innerText = '"Diretor Bruno, todos os sistemas estão alinhados com sua última visão."';
+                running = false;
+            }, 3000);
+        }
+
+        // --- Motor Bio-Rítmico ---
+        const h = new Date().getHours();
+        const bio = document.getElementById('bio-val');
+        if(h >= 5 && h < 12) bio.innerText = "Alta Execução";
+        else if(h >= 12 && h < 18) bio.innerText = "Estratégico";
+        else bio.innerText = "Bio-Hack/Sono";
+
+        // --- Motor de Relógio ---
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('pt-br');
+        }, 1000);
+
+        // --- Motor de Som (Simulado) ---
+        function motorSom() {
+            alert("Motor de Som Binaural: Frequência Gamma 40Hz injetada no sistema.");
+        }
+    </script>
+</body>
+</html>
